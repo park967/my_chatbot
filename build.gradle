@@ -62,7 +62,7 @@ tasks.register('adminUiNpmInstall', Exec) {
     description = '관리자 React 앱 npm 의존성을 설치합니다.'
     group = 'build'
     workingDir = adminUiDirectory.asFile
-    commandLine 'npm', 'ci'
+    commandLine 'npm.cmd', 'ci'
     inputs.file(adminUiDirectory.file('package.json'))
     inputs.file(adminUiDirectory.file('package-lock.json'))
     outputs.dir(adminUiDirectory.dir('node_modules'))
@@ -73,7 +73,7 @@ tasks.register('adminUiNpmBuild', Exec) {
     group = 'build'
     dependsOn 'adminUiNpmInstall'
     workingDir = adminUiDirectory.asFile
-    commandLine 'npm', 'run', 'build'
+    commandLine 'npm.cmd', 'run', 'build'
     inputs.dir(adminUiDirectory.dir('src'))
     inputs.file(adminUiDirectory.file('index.html'))
     inputs.file(adminUiDirectory.file('package.json'))
